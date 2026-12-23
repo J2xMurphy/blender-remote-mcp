@@ -434,9 +434,7 @@ def main(params: None) -> Result:
 
     filepath = os.path.join(bpy.app.tempdir, "blmcp_remote_screenshot.png")
     with bpy.context.temp_override(window=win, screen=win.screen):
-        bpy.ops.screenshot.filepath = filepath
-        bpy.ops.screenshot.operation = 'FILE_NORMAL'
-        bpy.ops.screenshot()
+        bpy.ops.screen.screenshot(filepath=filepath, hide_props_region=False)
 
     if not os.path.exists(filepath):
         return Result(status="error", image_base64=None, error="Screenshot failed", width=None, height=None)
@@ -498,9 +496,7 @@ def main(params: Params) -> Result:
     filepath = os.path.join(bpy.app.tempdir, "blmcp_remote_area_screenshot.png")
     region = target_area.regions[-1] if target_area.regions else None
     with bpy.context.temp_override(window=win, screen=win.screen, area=target_area, region=region):
-        bpy.ops.screenshot.filepath = filepath
-        bpy.ops.screenshot.operation = 'FILE_NORMAL'
-        bpy.ops.screenshot()
+        bpy.ops.screen.screenshot_area(filepath=filepath, hide_props_region=False)
 
     if not os.path.exists(filepath):
         return Result(status="error", image_base64=None, error="Screenshot failed")
