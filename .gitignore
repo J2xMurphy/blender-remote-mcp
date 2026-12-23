@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+pip/
+*.zip
+*.png
+call*.py
+quick_call.py
+e2e_test.py
+test_alive.py
+remote_probe.py
+test_mcp.py

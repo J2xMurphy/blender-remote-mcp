@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blender-mcp-remote"
+version = "1.1.0"
+description = "MCP server that controls a Blender instance on another machine over the local network, compatible with Blender Lab's native MCP add-on"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["mcp", "blender", "3d", "remote", "llm"]
+dependencies = [
+    "mcp>=1.2.0",
+]
+
+[project.scripts]
+blender-mcp-remote = "blender_mcp_remote.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["blender_mcp_remote*"]
